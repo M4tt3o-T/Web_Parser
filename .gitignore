@@ -1,0 +1,5 @@
+# Impostazioni locali di vscode
+.vscode/
+
+#File di cache e temporanei di python
+__pycache__/

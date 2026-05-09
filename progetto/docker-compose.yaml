@@ -1,0 +1,34 @@
+services:
+  server-api:
+    container_name: backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports: 
+      - "8003:8003"
+    environment: 
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    # Insegna a Docker come capire se il server FastAPI è davvero pronto
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/domains')"]
+      interval: 20s      # Controlla meno spesso (ogni 20s invece di 10s)
+      timeout: 10s       # Aspetta di più la risposta del ping
+      retries: 10        # Tenta più volte prima di dichiararlo "unhealthy"
+      start_period: 45s  # Dagli quasi un minuto per accendersi con calma
+
+  client-api:
+    container_name: frontend
+    build: 
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: 
+      - "8004:8004"
+    environment: 
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    depends_on: 
+      server-api:
+        # Il frontend si avvierà solo dopo che l'healthcheck del backend avrà successo
+        condition: service_healthy
+

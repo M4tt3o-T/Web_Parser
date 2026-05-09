@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin-bottom:1.3rem;
+            font-size :0.9vw
+        }
+        form{
+            margin-bottom:-1rem;
+        }
+        #main{
+            padding:1.2rem;
+            margin:1.2rem;
+        }
+        .container{
+            width:65vw;
+            height:20rem;
+            border: 0.4rem double black;
+            padding:1.9rem;
+            margin-right:1rem;
+            overflow-x:hidden;
+            overflow-y: auto;
+        }
+        #metriche{
+            width:10vw;
+            height:20vh;
+            border: 0.4rem double black;
+            padding:1rem;
+            margin-top:0.1rem;
+        }
+        #div_gs_metriche_dom{
+            display: flex;
+            align-items: center;
+            justify-self: center;
+        }
+        #outer_metriche{
+            justify-content: center;
+            align-items: center;
+        }
+        #metriche_url,#metriche_dom{
+            display: flex;
+            gap:2rem;
+            border: 0.2rem dashed grey;
+            margin-top:1rem;
+            margin-right:2rem;
+            padding:1rem;
+        }
+        #outer_metriche_url,#outer_metriche_dom{
+            margin-top:1rem;
+        }
+        #all_metriche{
+            display: flex;
+        }
+        #div_html_pulito_log{
+            display: flex;
+            align-items:stretch;
+        }
+        #div_gs{
+            width:88.3vw;
+        }
+        #inner_log{
+            border: 0.4rem double black;
+            height: 84.7%;
+            width:18dvw;
+            padding:2rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <form method="POST" action="/analisi">
+            Inserire URL da analizzare:
+            <input type="text" size="50" id="url_input" name="url_input" required>   <button type="submit">INVIA</button>
+            <br>
+            (URL presenti nel gold standard):
+            <select size="1" id="gs" name="gs">
+                <option selected value="">SELEZIONARE URL</option>
+                {% for url in lista_url_gs %}
+                    <option value="{{url}}">{{url}}</option>
+                {%endfor%}
+            </select>
+            <script>
+                function f(){
+                    let dominio=document.getElementById("gs").value 
+                    document.getElementById("url_input").value=dominio
+                }
+                document.getElementById("gs").addEventListener("change",f)
+            </script>
+        </form>
+        <br>
+
+        <div id="div_html_pulito_log">
+            <div id="div_html_pulito">
+                <div id="outer_testo_html">
+                    Testo HTML:<br>
+                    <div id="inner_testo_html" class="container">
+                        {{out_html}}
+                    </div>
+                </div>
+                
+                <div id="outer_testo_pulito">
+                    Testo Pulito:<br>
+                    <div id="inner_testo_pulito" class="container">
+                        {{out_testo_pulito}}
+                    </div>
+                </div>
+            </div>
+            
+            <div id="outer_log">
+                LOG:<br>
+                <div id="inner_log">
+                    {% for l in log %}
+                        -- {{l}}<br>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+
+        <div id="outer_gs">
+            Gold Standard:<br>
+            <div id="div_gs" class="container">
+                {{out_gs}}
+            </div>
+        </div>
+
+        
+        <div id="all_metriche">
+            <div id="outer_metriche_url">
+                <b style="font-size:1.1vw">Metriche Url:</b>
+                <div id="metriche_url">
+                    <div id="outer_metriche">
+                        Token level eval:<br>
+                        <div id="metriche">
+                            Precision : {{precision_token}}<br>
+                            Recall : {{recall_token}}<br>
+                            F1 : {{f1_token}}<br>
+                        </div>
+                    </div>
+                    <div id="outer_metriche">
+                        Rouge l eval:<br>
+                        <div id="metriche">
+                            Precision : {{precision_rouge}}<br>
+                            Recall : {{recall_rouge}}<br>
+                            F1 : {{f1_rouge}}<br>
+                        </div>
+                    </div>
+                    <div id="outer_metriche">
+                        Levenshtein eval:<br>
+                        <div id="metriche">
+                            Precision : {{precision_lev}}<br>
+                            Recall : {{recall_lev}}<br>
+                            F1 : {{f1_lev}}<br>
+                            {{errore_metriche_lev}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div id="outer_metriche_dom">
+                <b style="font-size:1.1vw">Metriche dominio:</b>
+                <div id="metriche_dom">
+                    <div id="outer_metriche">
+                        Token level eval:<br>
+                        <div id="metriche">
+                            Precision : {{precision_token_dom}}<br>
+                            Recall : {{recall_token_dom}}<br>
+                            F1 : {{f1_token_dom}}<br>
+                        </div>
+                    </div>
+                    <div id="outer_metriche">
+                        Rouge l eval:<br>
+                        <div id="metriche">
+                            Precision : {{precision_rouge_dom}}<br>
+                            Recall : {{recall_rouge_dom}}<br>
+                            F1 : {{f1_rouge_dom}}<br>
+                        </div>
+                    </div>
+                    <div id="outer_metriche">
+                        Levenshtein eval:<br>
+                        <div id="metriche">
+                            Precision : {{precision_lev_dom}}<br>
+                            Recall : {{recall_lev_dom}}<br>
+                            F1 : {{f1_lev_dom}}<br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+
+        
+    </div>
+</body>
+</html>
